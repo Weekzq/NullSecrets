@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NullSecrets</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+body{min-height:100vh;background:#0d0d0d;color:#e5e5e5}
+header{position:sticky;top:0;z-index:100;width:100%;background:#141414;
+  border-bottom:1px solid #2a2a2a;padding:14px 32px;
+  display:flex;justify-content:space-between;align-items:center}
+header .brand2{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:#fff}
+header .brand2 span{color:#c9a227}
+header .right{display:flex;align-items:center;gap:14px;font-size:12px;color:#999;letter-spacing:1px}
+.badge{padding:4px 12px;border:1px solid #c9a227;color:#c9a227;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.navbtn{padding:6px 14px;background:transparent;border:1px solid #3a3a3a;color:#999;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.navbtn:hover{border-color:#c9a227;color:#c9a227}
+main{max-width:1100px;margin:0 auto;padding:28px 24px}
+.login-wrap{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:420px;background:#141414;border:1px solid #2a2a2a;padding:48px 40px}
+.brand{text-align:center;margin-bottom:36px}
+.brand .mark{width:56px;height:56px;margin:0 auto 16px;border:1px solid #c9a227;
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:#c9a227}
+.brand h1{font-size:22px;font-weight:400;letter-spacing:6px;color:#fff;text-transform:uppercase}
+.brand p{font-size:11px;letter-spacing:2px;color:#777;margin-top:8px;text-transform:uppercase}
+label{display:block;font-size:11px;letter-spacing:1.5px;color:#888;margin-bottom:6px;text-transform:uppercase}
+input,select{width:100%;padding:12px 14px;margin-bottom:18px;background:#0d0d0d;
+  border:1px solid #2a2a2a;color:#fff;font-size:14px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:#c9a227}
+button{width:100%;padding:14px;background:#c9a227;border:none;color:#0d0d0d;
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+button:hover{background:#dbb63a}
+.err{background:#2a1414;border:1px solid #5a2a2a;color:#d98c8c;padding:10px;font-size:12px;margin-bottom:16px;text-align:center}
+.toast{position:fixed;bottom:24px;right:24px;padding:14px 20px;font-size:12px;
+  letter-spacing:1px;z-index:999;border:1px solid;animation:slide .3s ease}
+.toast.ok{background:#142a1a;border-color:#2a5a3a;color:#8cd9a0}
+.toast.bad{background:#2a1414;border-color:#5a2a2a;color:#d98c8c}
+@keyframes slide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#141414;border:1px solid #2a2a2a;padding:24px;margin-bottom:20px}
+.card h2{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a227;margin-bottom:18px;font-weight:400}
+.drop{border:1px dashed #3a3a3a;padding:32px 16px;text-align:center;cursor:pointer;color:#777;
+  font-size:12px;letter-spacing:1px;margin-bottom:14px}
+.drop:hover{border-color:#c9a227;color:#c9a227}
+.drop input{display:none}
+.list{list-style:none}
+.list li{padding:14px 12px;border-bottom:1px solid #222;font-size:13px;color:#ccc;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.list .meta{color:#666;font-size:11px;letter-spacing:.5px}
+.list .acts{display:flex;gap:6px;align-items:center}
+.tag{display:inline-block;padding:2px 8px;border:1px solid #3a3a3a;color:#999;
+  font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.tag.top{border-color:#c9a227;color:#c9a227}
+.act{color:#999;font-size:10px;letter-spacing:1px;text-decoration:none;
+  border:1px solid #3a3a3a;padding:4px 10px;background:transparent;cursor:pointer;font-family:inherit}
+.act:hover{border-color:#c9a227;color:#c9a227}
+.act.danger:hover{border-color:#5a2a2a;color:#d98c8c}
+.empty{color:#555;font-size:12px;text-align:center;padding:20px;letter-spacing:1px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:#c9a227;padding:10px;border-bottom:1px solid #2a2a2a;font-weight:400}
+td{padding:10px;border-bottom:1px solid #1e1e1e;color:#ccc}
+td.muted{color:#666;font-size:11px}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const USERS = {
+  "nikita.secret": { pass: "Secret2027!Nikita", name: "Никита", role: "Секретарь", role_key: "secretary", upload: true, see_top: false },
+  "danil.manage":  { pass: "Manage#2027Danil", name: "Данил",  role: "Менеджер",  role_key: "manager",   upload: false, see_top: false },
+  "nikita.direct": { pass: "Direct@2027Nikita", name: "Никита", role: "Руководство", role_key: "director", upload: false, see_top: true },
+  "danil.direct":  { pass: "Direct@2027Danil", name: "Данил",  role: "Руководство", role_key: "director", upload: false, see_top: true }
+};
+
+let session = JSON.parse(localStorage.getItem("ns_session") || "null");
+let files = JSON.parse(localStorage.getItem("ns_files") || "[]");
+let audit = JSON.parse(localStorage.getItem("ns_audit") || "[]");
+
+function save() {
+  localStorage.setItem("ns_session", JSON.stringify(session));
+  localStorage.setItem("ns_files", JSON.stringify(files));
+  localStorage.setItem("ns_audit", JSON.stringify(audit));
+}
+function log(action, detail) {
+  audit.push({ time: new Date().toLocaleString("ru-RU"), user: session.name, role: session.role, action, detail });
+  save();
+}
+function esc(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render() {
+  const app = document.getElementById("app");
+  if (!session) {
+    app.innerHTML = `
+      <div class="login-wrap">
+        <div class="box">
+          <div class="brand">
+            <div class="mark">N</div>
+            <h1>NullSecrets</h1>
+            <p>Закрытый портал</p>
+          </div>
+          <div id="err"></div>
+          <form id="loginForm">
+            <label>Логин</label>
+            <input name="user" required>
+            <label>Пароль</label>
+            <input name="password" type="password" required>
+            <button type="submit">Войти</button>
+          </form>
+        </div>
+      </div>`;
+    document.getElementById("loginForm").onsubmit = e => {
+      e.preventDefault();
+      const u = e.target.user.value.trim().toLowerCase();
+      const p = e.target.password.value;
+      const user = USERS[u];
+      if (user && user.pass === p) {
+        session = { login: u, name: user.name, role: user.role, role_key: user.role_key, upload: user.upload, see_top: user.see_top };
+        log("Вход", "успешный вход");
+        render();
+      } else {
+        document.getElementById("err").innerHTML = '<div class="err">Неверный логин или пароль</div>';
+      }
+    };
+    return;
+  }
+
+  const visible = session.see_top ? files : files.filter(f => f.level !== "top");
+  const canAudit = session.role_key === "director";
+
+  app.innerHTML = `
+    <header>
+      <div class="brand2">Null<span>Secrets</span></div>
+      <div class="right">
+        ${esc(session.name)}
+        <span class="badge">${esc(session.role)}</span>
+        ${canAudit ? `<a class="navbtn" href="#" onclick="showAudit();return false">Журнал</a>` : ""}
+        <a class="navbtn" href="#" onclick="logout();return false">Выйти</a>
+      </div>
+    </header>
+    <main>
+      <div id="content"></div>
+    </main>`;
+  showFiles();
+}
+
+function showFiles() {
+  const visible = session.see_top ? files : files.filter(f => f.level !== "top");
+  document.getElementById("content").innerHTML = `
+    ${session.upload ? `
+    <div class="card">
+      <h2>Загрузить секретный файл</h2>
+      <label class="drop">
+        Нажмите, чтобы выбрать файл
+        <input type="file" id="fileInput">
+      </label>
+      <select id="tagSel">
+        <option>Отчёты</option><option>Договоры</option><option>Секретно</option><option>Прочее</option>
+      </select>
+    </div>` : ""}
+    <div class="card">
+      <h2>Файлы команды</h2>
+      <ul class="list">
+        ${visible.length ? visible.map(f => `
+          <li>
+            <div style="flex:1;min-width:200px">
+              <div>${esc(f.name)} <span class="tag ${f.level === "top" ? "top" : ""}">${esc(f.tag)}${f.level === "top" ? " · Закрыто" : ""}</span></div>
+              <div class="meta">${esc(f.author)} · ${esc(f.date)} · ${(f.size/1024).toFixed(1)} КБ</div>
+            </div>
+            <div class="acts">
+              ${session.see_top ? `
+                <button class="act" onclick="toggleTop('${f.id}')">${f.level === "top" ? "Открыть" : "Закрыть"}</button>
+                <button class="act danger" onclick="del('${f.id}')">✕</button>` : ""}
+            </div>
+          </li>`).join("") : '<li class="empty">Файлов нет</li>'}
+      </ul>
+    </div>`;
+  const fi = document.getElementById("fileInput");
+  if (fi) fi.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    files.push({
+      id: Math.random().toString(36).slice(2, 10),
+      name: file.name, size: file.size,
+      author: session.name, date: new Date().toLocaleString("ru-RU"),
+      level: "normal", tag: document.getElementById("tagSel").value
+    });
+    log("Загрузка", `файл «${file.name}»`);
+    showFiles();
+  };
+}
+
+function toggleTop(id) {
+  const f = files.find(x => x.id === id);
+  if (!f) return;
+  f.level = f.level === "top" ? "normal" : "top";
+  log("Статус", `«${f.name}» → ${f.level === "top" ? "Закрыто" : "Обычный"}`);
+  showFiles();
+}
+function del(id) {
+  const f = files.find(x => x.id === id);
+  if (!f || !confirm(`Удалить «${f.name}»?`)) return;
+  files = files.filter(x => x.id !== id);
+  log("Удаление", `файл «${f.name}»`);
+  showFiles();
+}
+
+function showAudit() {
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <h2>Журнал действий</h2>
+      <table>
+        <tr><th>Время</th><th>Пользователь</th><th>Роль</th><th>Действие</th><th>Детали</th></tr>
+        ${audit.slice().reverse().map(a => `
+          <tr>
+            <td class="muted">${esc(a.time)}</td><td>${esc(a.user)}</td>
+            <td class="muted">${esc(a.role)}</td>
+            <td style="color:#c9a227">${esc(a.action)}</td>
+            <td class="muted">${esc(a.detail)}</td>
+          </tr>`).join("") || '<tr><td colspan="5" class="empty">Записей нет</td></tr>'}
+      </table>
+    </div>`;
+}
+
+function logout() {
+  log("Выход", "завершение сессии");
+  session = null;
+  save();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
