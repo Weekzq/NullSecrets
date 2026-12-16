@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NullSecrets</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+body{min-height:100vh;background:#0d0d0d;color:#e5e5e5}
+
+header{position:sticky;top:0;z-index:100;width:100%;background:#141414;
+  border-bottom:1px solid #2a2a2a;padding:14px 32px;
+  display:flex;justify-content:space-between;align-items:center}
+header .brand2{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:#fff}
+header .brand2 span{color:#c9a227}
+header .right{display:flex;align-items:center;gap:14px;font-size:12px;color:#999;letter-spacing:1px}
+.badge{padding:4px 12px;border:1px solid #c9a227;color:#c9a227;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.navbtn{padding:6px 14px;background:transparent;border:1px solid #3a3a3a;color:#999;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.navbtn:hover{border-color:#c9a227;color:#c9a227}
+.timer{font-size:10px;color:#666;letter-spacing:1px;min-width:90px;text-align:right}
+
+main{max-width:1100px;margin:0 auto;padding:28px 24px}
+
+.login-wrap{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:420px;background:#141414;border:1px solid #2a2a2a;padding:48px 40px}
+.brand{text-align:center;margin-bottom:36px}
+.brand .mark{width:56px;height:56px;margin:0 auto 16px;border:1px solid #c9a227;
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:#c9a227}
+.brand h1{font-size:22px;font-weight:400;letter-spacing:6px;color:#fff;text-transform:uppercase}
+.brand p{font-size:11px;letter-spacing:2px;color:#777;margin-top:8px;text-transform:uppercase}
+label{display:block;font-size:11px;letter-spacing:1.5px;color:#888;margin-bottom:6px;text-transform:uppercase}
+input,select{width:100%;padding:12px 14px;margin-bottom:18px;background:#0d0d0d;
+  border:1px solid #2a2a2a;color:#fff;font-size:14px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:#c9a227}
+button{width:100%;padding:14px;background:#c9a227;border:none;color:#0d0d0d;
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+button:hover{background:#dbb63a}
+.err{background:#2a1414;border:1px solid #5a2a2a;color:#d98c8c;padding:10px;font-size:12px;margin-bottom:16px;text-align:center}
+.info{background:#141e2a;border:1px solid #2a3a5a;color:#8cb8d9;padding:10px;font-size:12px;margin-bottom:16px;text-align:center}
+
+.toast{position:fixed;bottom:24px;right:24px;padding:14px 20px;font-size:12px;
+  letter-spacing:1px;z-index:999;border:1px solid;animation:slide .3s ease}
+.toast.ok{background:#142a1a;border-color:#2a5a3a;color:#8cd9a0}
+.toast.bad{background:#2a1414;border-color:#5a2a2a;color:#d98c8c}
+@keyframes slide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.searchbar{display:flex;gap:10px;margin-bottom:20px}
+.searchbar input{margin:0;flex:1}
+.searchbar button{width:auto;padding:12px 24px}
+
+.card{background:#141414;border:1px solid #2a2a2a;padding:24px;margin-bottom:20px}
+.card h2{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a227;margin-bottom:18px;font-weight:400}
+.drop{border:1px dashed #3a3a3a;padding:32px 16px;text-align:center;cursor:pointer;color:#777;
+  font-size:12px;letter-spacing:1px;margin-bottom:14px}
+.drop:hover{border-color:#c9a227;color:#c9a227}
+.drop input{display:none}
+
+.list{list-style:none}
+.list li{padding:14px 12px;border-bottom:1px solid #222;font-size:13px;color:#ccc;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.list .meta{color:#666;font-size:11px;letter-spacing:.5px}
+.list .acts{display:flex;gap:6px;align-items:center}
+.tag{display:inline-block;padding:2px 8px;border:1px solid #3a3a3a;color:#999;
+  font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.tag.top{border-color:#c9a227;color:#c9a227}
+.act{color:#999;font-size:10px;letter-spacing:1px;text-decoration:none;
+  border:1px solid #3a3a3a;padding:4px 10px;background:transparent;cursor:pointer;font-family:inherit}
+.act:hover{border-color:#c9a227;color:#c9a227}
+.act.danger:hover{border-color:#5a2a2a;color:#d98c8c}
+.empty{color:#555;font-size:12px;text-align:center;padding:20px;letter-spacing:1px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:#c9a227;padding:10px;border-bottom:1px solid #2a2a2a;font-weight:400}
+td{padding:10px;border-bottom:1px solid #1e1e1e;color:#ccc}
+td.muted{color:#666;font-size:11px}
+
+.filters{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.filters input,.filters select{margin:0;flex:1;min-width:140px}
+.filters button{width:auto;padding:10px 20px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;
+  align-items:center;justify-content:center;z-index:200}
+.modal.open{display:flex}
+.modal .dialog{background:#141414;border:1px solid #2a2a2a;padding:28px;max-width:380px;width:90%}
+.modal h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9a227;margin-bottom:14px;font-weight:400}
+.modal p{font-size:13px;color:#999;margin-bottom:20px;line-height:1.6}
+.modal .row{display:flex;gap:10px}
+.modal .row button{flex:1;margin:0}
+.modal .cancel{background:transparent;border:1px solid #3a3a3a;color:#999}
+.modal .cancel:hover{background:transparent;border-color:#555}
+</style>
+</head>
+<body>
+
+{% if not dashboard %}
+<div class="login-wrap">
+  <div class="box">
+    <div class="brand">
+      <div class="mark">N</div>
+      <h1>NullSecrets</h1>
+      <p>Закрытый портал</p>
+    </div>
+    {% if timeout %}<div class="info">Сессия истекла — войдите снова</div>{% endif %}
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <form method="post">
+      <label>Логин</label>
+      <input name="user" autocomplete="username" required>
+      <label>Пароль</label>
+      <input name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Войти</button>
+    </form>
+  </div>
+</div>
+
+{% else %}
+<header>
+  <div class="brand2">Null<span>Secrets</span></div>
+  <div class="right">
+    {{ user.name }}
+    <span class="badge">{{ user.role }}</span>
+    <span class="timer" id="idleTimer">30:00</span>
+
+    {% if can_audit %}
+      {% if audit %}
+        <a href="/dashboard" class="navbtn">Файлы</a>
+      {% else %}
+        <a href="/audit" class="navbtn">Журнал</a>
+      {% endif %}
+    {% endif %}
+
+    <a href="/password" class="navbtn">Пароль</a>
+    <a href="/logout" class="navbtn">Выйти</a>
+  </div>
+</header>
+
+<main>
+  {% if msg %}<div class="toast ok" id="toast">✓ {{ msg }}</div>{% endif %}
+  {% if err %}<div class="toast bad" id="toast">✕ {{ err }}</div>{% endif %}
+
+  {% if password_page %}
+    <div class="card" style="max-width:480px;margin:0 auto">
+      <h2>Смена пароля</h2>
+      {% if error %}<div class="err">{{ error }}</div>{% endif %}
+      <form method="post">
+        <label>Текущий пароль</label>
+        <input name="current" type="password" required>
+        <label>Новый пароль (минимум 8 символов)</label>
+        <input name="new" type="password" required>
+        <label>Повторите новый пароль</label>
+        <input name="repeat" type="password" required>
+        <button type="submit">Изменить пароль</button>
+      </form>
+    </div>
+
+  {% elif audit %}
+    <div class="card">
+      <h2>Журнал действий</h2>
+      <form class="filters" method="get" action="/audit">
+        <input name="user" placeholder="Пользователь" value="{{ fu }}">
+        <select name="action">
+          <option value="">Все действия</option>
+          {% for a in actions %}
+            <option value="{{ a }}" {% if a == fa %}selected{% endif %}>{{ a }}</option>
+          {% endfor %}
+        </select>
+        <input name="date" placeholder="ДД.ММ.ГГГГ" value="{{ fd }}">
+        <button type="submit">Фильтр</button>
+        <a href="/audit" class="act">Сброс</a>
+        <a href="/audit.csv" class="act">Скачать CSV</a>
+      </form>
+      <table>
+        <tr><th>Время</th><th>Пользователь</th><th>Роль</th><th>Действие</th><th>Детали</th></tr>
+        {% for a in audit_log %}
+        <tr>
+          <td class="muted">{{ a.time }}</td>
+          <td>{{ a.user }}</td>
+          <td class="muted">{{ a.role }}</td>
+          <td style="color:#c9a227">{{ a.action }}</td>
+          <td class="muted">{{ a.detail }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="empty">Записей нет</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+
+  {% else %}
+    <form class="searchbar" method="get" action="/dashboard">
+      <input name="q" placeholder="Поиск по имени или автору..." value="{{ q }}">
+      <button type="submit">Найти</button>
+    </form>
+
+    {% if can_upload %}
+    <div class="card">
+      <h2>Загрузить секретный файл</h2>
+      <form method="post" action="/upload" enctype="multipart/form-data">
+        <label class="drop">
+          Нажмите, чтобы выбрать файл
+          <input type="file" name="file" onchange="this.form.submit()">
+        </label>
+        <select name="tag" style="margin:0">
+          {% for t in tags %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+        </select>
+      </form>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <h2>Файлы команды</h2>
+      <ul class="list">
+        {% for f in files %}
+        <li>
+          <div style="flex:1;min-width:200px">
+            <div>
+              {{ f.name }}
+              <span class="tag {% if f.level == 'top' %}top{% endif %}">
+                {{ f.tag }}{% if f.level == 'top' %} · Закрыто{% endif %}
+              </span>
+            </div>
+            <div class="meta">{{ f.author }} · {{ f.date }} · {{ (f.size / 1024)|round(1) }} КБ</div>
+          </div>
+          <div class="acts">
+            {% if f.name.lower().endswith(('.pdf','.png','.jpg','.jpeg','.gif','.webp')) %}
+              <a class="act" href="/preview/{{ f.id }}" target="_blank">Просмотр</a>
+            {% endif %}
+            <a class="act" href="/download/{{ f.id }}">Скачать</a>
+            {% if can_manage %}
+              <form method="post" action="/rename/{{ f.id }}" style="display:flex;gap:4px">
+                <input name="name" placeholder="Новое имя" style="width:120px;padding:4px 8px;margin:0;font-size:11px">
+                <button class="act" type="submit">✎</button>
+              </form>
+              <form method="post" action="/toggle_top/{{ f.id }}">
+                <button class="act" type="submit">{{ 'Открыть' if f.level == 'top' else 'Закрыть' }}</button>
+              </form>
+              <button class="act danger" onclick="openDelete('{{ f.id }}','{{ f.name }}')">✕</button>
+            {% endif %}
+          </div>
+        </li>
+        {% else %}
+        <li class="empty">Файлов нет</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</main>
+
+<div class="modal" id="deleteModal">
+  <div class="dialog">
+    <h3>Удалить файл?</h3>
+    <p id="deleteText">Вы уверены? Действие необратимо.</p>
+    <div class="row">
+      <button class="cancel" onclick="closeDelete()">Отмена</button>
+      <form method="post" id="deleteForm" style="flex:1">
+        <button type="submit" style="width:100%">Удалить</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function openDelete(id, name) {
+  document.getElementById('deleteText').textContent = 'Удалить «' + name + '»? Это действие необратимо.';
+  document.getElementById('deleteForm').action = '/delete/' + id;
+  document.getElementById('deleteModal').classList.add('open');
+}
+function closeDelete() {
+  document.getElementById('deleteModal').classList.remove('open');
+}
+setTimeout(() => {
+  const t = document.getElementById('toast');
+  if (t) t.style.display = 'none';
+}, 3000);
+
+// Таймер бездействия
+let idleLeft = {{ idle_left or 1800 }};
+const timerEl = document.getElementById('idleTimer');
+function tick() {
+  if (!timerEl) return;
+  const m = Math.floor(idleLeft / 60);
+  const s = idleLeft % 60;
+  timerEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  if (idleLeft <= 0) { location.href = '/?timeout=1'; return; }
+  idleLeft--;
+  setTimeout(tick, 1000);
+}
+if (timerEl) tick();
+</script>
+{% endif %}
+
+</body>
+</html>
